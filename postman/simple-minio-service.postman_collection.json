@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "Simple Minio Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Upload File",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "bucket",
+              "value": "{{bucket}}",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/minio/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "minio",
+            "upload"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Objects",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/minio/objects?bucket={{bucket}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "minio",
+            "objects"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "{{bucket}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Presigned URL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/minio/presigned?bucket={{bucket}}&object={{object}}&expirySeconds={{expirySeconds}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "minio",
+            "presigned"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "{{bucket}}"
+            },
+            {
+              "key": "object",
+              "value": "{{object}}"
+            },
+            {
+              "key": "expirySeconds",
+              "value": "{{expirySeconds}}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "bucket",
+      "value": "my-bucket"
+    },
+    {
+      "key": "object",
+      "value": "example.txt"
+    },
+    {
+      "key": "expirySeconds",
+      "value": "3600"
+    }
+  ]
+}
